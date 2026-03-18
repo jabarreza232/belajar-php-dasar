@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Request;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -23,6 +24,7 @@ class Handler extends ExceptionHandler
      */
     protected $dontReport = [
         //
+        ValidationException::class
     ];
 
     /**
@@ -43,8 +45,19 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+        //Jika tidak di pakai bawah nya maka akan di set false
         $this->reportable(function (Throwable $e) {
-            //
+            // var_dump($e);
+            return false;
+        });
+        $this->reportable(function (Throwable $e) {
+            var_dump($e);
+        });
+        $this->reportable(function (Throwable $e) {
+            var_dump($e);
+        });
+        $this->renderable(function (ValidationException $validationException, Request $request) {
+            return response("Bad Request", 400);
         });
     }
 }
